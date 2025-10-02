@@ -42,3 +42,57 @@ Initialized empty Git repository in /fs/ess/PAS2880/users/bateman139/GA3/.git/
 ```
 
 ## Part B
+5. Save the script below as scripts/echo.sh. Look at the below three commands to run the script, and describe what you expect to be the output and why. Then, test the commands and if any output was not as expected, reconcile the differences.
+
+First I made the script file with the command:  
+
+   ``` bash 
+touch scripts/echo.sh
+   ``` 
+
+This script contains three postional parameters that need to be assigned in order for the command to work. If all three postional paramters (arguments) are met, the script will state `Finished`. 
+
+Running the command: 
+
+   ```bash 
+bash scripts/echo.sh Oct07 Oct08
+   ```
+
+Has the outcome: 
+
+   ```bash
+    Oct07
+    Oct08
+   scripts/echo.sh: line 6: $3: unbound variable
+   ```
+   because there was no third argument, the script successfully echoed the first two but an error occured and stopped. 
+
+   Running the following command: 
+
+      ```bash 
+      bash scripts/echo.sh Oct07 Oct08 Oct09 Oct10
+      ```
+   Had the output: 
+
+   ``` bash
+      Oct07
+      Oct08
+      Oct09
+      Finished
+   ``` 
+   Which would've been the proper use of the code, and it was ran successfully. 
+
+   Running: 
+
+   ```bash 
+   bash scripts/echo.sh Oct07 Oct08 "Oct09 Oct10"
+   ```
+   Had the output of: 
+   ```bash 
+   Oct07
+Oct08
+Oct09 Oct10
+Finished
+``` 
+The script successfully ran, and "Oct09 Oct10" was not seperated and registered as a single arguent. 
+
