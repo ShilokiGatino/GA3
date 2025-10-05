@@ -24,10 +24,10 @@ I get the output:
 rm -v *.txt
 mv -v *fastq fastq_files/ 
 ```
-I installed this because I originally wanted to make an easy-to-reference excel spreadsheet for commands, instead of having to reference the lecture guides every time. I found this on github and decided to give it a try, especially since I can customize it to include my own notes to reference directly in the terminal. I see it as a more user-friendly and customizable version of the `--help` command. Reguardless of what the command output tells me, I plan to only use the commands that we have already gone over in class, although I do hope to potentially learn more using this tool. If you see that there are any issues with me using this tool, please let me know and I will seize to use it immediately. 
+I installed this because I originally wanted to make a reference for commands, instead of having to reference the lecture guides every time. I found this on github and decided to give it a try, especially since I can customize it to include my own notes to reference directly in the terminal. I see it as a more user-friendly and customizable version of the `--help` command. Reguardless of what the command output tells me, I plan to only use the commands that we have already gone over in class, although I do hope to potentially learn more using this tool. If you see that there are any issues with me using this tool, please let me know and I will seize to use it immediately. 
 https://github.com/cheat/cheat?utm_source=chatgpt.com
 
-Onto the Assignment: 
+## The Assignment: 
 
 3. Inside dir GA3, also create dirs data, scripts and results. This time, we’ll make your dir self-contained, like a typical situation for a research project, by copying some data into it:
 
@@ -98,9 +98,9 @@ Has the outcome:
 
    Running the following command: 
 
-      ```bash 
+ ```bash 
       bash scripts/echo.sh Oct07 Oct08 Oct09 Oct10
-      ```
+```
    Had the output: 
 
    ``` bash
@@ -140,7 +140,7 @@ Output:
 -rw-rw----+ 1 bateman139 PAS2880 21M Oct  2 11:15 data/ERR10802863_R1.fastq.gz
 -rw-rw----+ 1 bateman139 PAS2880 22M Oct  2 11:15 data/ERR10802863_R2.fastq.gz
 ```
-The file "Concat_fastq_file" was created and the contents of both fastq files was transfered into it. 
+The file "CC_fstq" was created and the contents of both fastq files was transfered into it. 
 
 7. Write a shell script scripts/printline.sh that accepts two arguments, a file path and a line number, in order to print (not store in a file) the requested line from the specified file. Don’t make the script print anything other than the requested line from the file, and make sure to include the discussed best-practice header lines.
 
@@ -149,6 +149,7 @@ I created the script file with:
 touch scritps/printline.sh
 ```
 I input into the script: 
+```bash
 #!/bin/bash
 set -euo pipefail
 
@@ -156,6 +157,7 @@ file="$1"
 line_numb="$2"
 
 cat $file | head -n $line_numb | tail -n 1
+```
 
 8. Test your script twice by making it print two different lines from garrigos-data/meta/metadata.tsv. In one of these tests, redirect the script’s output to an appropriately named file in results.
 
@@ -182,6 +184,7 @@ ERR10802882     10dpi   cathemerium
 - Finally, redirect the script’s output to a file in results whose name includes both the file name and the line number. But instead of simply typing the literal output file name, use the two variables you created again, now to “build” the output file name programmatically. The output file name should not include any spaces.
 
 Changed the script to be: 
+```bash
  #!/bin/bash
 set -euo pipefail
 
@@ -189,7 +192,7 @@ file="/fs/ess/PAS2880/users/bateman139/garrigos-data/meta/metadata.tsv"
 line_numb="3"
 
 cat $file | head -n $line_numb | tail -n 1
-
+```
 ran the script with: 
 ```bash 
 bash scripts/printline.sh
@@ -218,7 +221,7 @@ INFO:    gocryptfs not found, will not be able to use gocryptfs
                                   version 0.6.10
 
                                Last update: 02 02 2023
-                               ``` 
+ ``` 
 11. It turns out that your collaborator has been using an older version of Trim-Galore to trim other FASTQ files in the same project, so you decide that it will be best if you use that same version as well. Find a container for Trim-Galore version 0.5.0 and test-run it with the same command as above. Are the versions printed in both cases as expected?
 
 input: 
@@ -240,6 +243,54 @@ INFO:    gocryptfs not found, will not be able to use gocryptfs
 They're both printed as expected with the verisons matching up. 
 
 ## Part E: Modules and Pandoc 
+
+12. See if Pandoc is available at OSC prior to loading anything, and if so, which version, by running pandoc -v. Then, search the internet to check if that Pandoc version is the most recent one.
+
+After running `pandoc -v` the output was:
+```bash 
+pandoc 2.14.0.3
+Compiled with pandoc-types 1.22.1, texmath 0.12.3.3, skylighting 0.10.5.2,
+citeproc 0.4.0.1, ipynb 0.1.0.1
+User data directory: /users/PAS2880/bateman139/.local/share/pandoc
+Copyright (C) 2006-2021 John MacFarlane. Web:  https://pandoc.org
+This is free software; see the source for copying conditions. There is no
+warranty, not even for merchantability or fitness for a particular purpose.
+```
+
+By searching the internet, (seqera) I found that there is a more up-to-date version at 3.8.1.
+
+13. Check what other versions of Pandoc are available in OSC Lmod modules, and load the module with the most recent available Pandoc version.
+
+Input: 
+```bash 
+module spider pandoc -v 
+```
+output (shortened):
+```bash
+  pandoc:
+     Versions:
+        pandoc/2.19.2
+        pandoc/3.6.4
+```
+Input: 
+```bash
+module load pandoc/3.6.4
+```
+14. Use the below Pandoc command to create a PDF of your README.md, and check whether the PDF file is there.
+It's there.
+
+15. To view PDF files in VS Code, you’ll first need to install a VS Code extension. Install the extension “Papyrus PDF Preview”, and take a look at your PDF. Then, download the PDF file to your computer and also take a look at it there.
+
+Installed and downloaded.
+
+16. Does everything in the rendered PDF look OK? Or did you make formatting errors, or did anything else not render as expected? If so, update your Markdown file, rerender the PDF, and check again.
+
+I believe everything looks correct. 
+
+
+
+
+
 
 
 
