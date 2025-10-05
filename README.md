@@ -96,3 +96,19 @@ Finished
 ``` 
 The script successfully ran, and "Oct09 Oct10" was not seperated and registered as a single arguent. 
 
+6. Save the script below as scripts/concat.sh. Run it to concatenate the two FASTQ files you copied to data/ earlier. (Input files can remain compressed and therefore, so will the output file be.)
+
+```bash 
+touch scripts/concat.sh
+```
+*Input the script into the file*
+```bash 
+bash scripts/concat.sh data/ERR10802863_R1.fastq.gz data/ERR10802863_R2.fastq.gz "concat_fastq_files"
+```
+Output: 
+```bash 
+-rw-rw----+ 1 bateman139 PAS2880 42M Oct  4 21:56 Concat_fastq_files
+-rw-rw----+ 1 bateman139 PAS2880 21M Oct  2 11:15 data/ERR10802863_R1.fastq.gz
+-rw-rw----+ 1 bateman139 PAS2880 22M Oct  2 11:15 data/ERR10802863_R2.fastq.gz
+```
+The file "Concat_fastq_file" was created and the contents of both fastq files was transfered into it. 
