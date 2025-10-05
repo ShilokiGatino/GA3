@@ -1,4 +1,33 @@
 ## Part A 
+I want to start by explaining that I installed a small command-line tool called "cheat" from github. This may sound very dubious, but its simply a pre-compiled cheatsheet so I can easily look up command functions in the terminal. For example, I made a cheat sheet for "*" which I can reference as follows: 
+```bash 
+cheat *
+```
+I get the output: 
+```bash 
+## * cannot be used alone, only with a command. commands include ls,mv,cp,rm, etc
+# * is a "wildcard" command to select specific files that match the criteria:
+
+# To match files that start with <text>
+
+<cmd>  <text>*
+
+# To match files that end with <text>
+
+<cmd> *<text>
+
+# To match files that contain anywhere in the name <text>
+
+<cmd> *<text>*
+
+#Ex to help:
+rm -v *.txt
+mv -v *fastq fastq_files/ 
+```
+I installed this because I originally wanted to make an easy-to-reference excel spreadsheet for commands, instead of having to reference the lecture guides every time. I found this on github and decided to give it a try, especially since I can customize it to include my own notes to reference directly in the terminal. I see it as a more user-friendly and customizable version of the `--help` command. Reguardless of what the command output tells me, I plan to only use the commands that we have already gone over in class, although I do hope to potentially learn more using this tool. If you see that there are any issues with me using this tool, please let me know and I will seize to use it immediately. 
+https://github.com/cheat/cheat?utm_source=chatgpt.com
+
+Onto the Assignment: 
 
 3. Inside dir GA3, also create dirs data, scripts and results. This time, we’ll make your dir self-contained, like a typical situation for a research project, by copying some data into it:
 
@@ -103,12 +132,77 @@ touch scripts/concat.sh
 ```
 *Input the script into the file*
 ```bash 
-bash scripts/concat.sh data/ERR10802863_R1.fastq.gz data/ERR10802863_R2.fastq.gz "concat_fastq_files"
+bash scripts/concat.sh data/ERR10802863_R1.fastq.gz data/ERR10802863_R2.fastq.gz "CC_fstq"
 ```
 Output: 
 ```bash 
--rw-rw----+ 1 bateman139 PAS2880 42M Oct  4 21:56 Concat_fastq_files
+-rw-rw----+ 1 bateman139 PAS2880 42M Oct  4 21:56 CC_fstq
 -rw-rw----+ 1 bateman139 PAS2880 21M Oct  2 11:15 data/ERR10802863_R1.fastq.gz
 -rw-rw----+ 1 bateman139 PAS2880 22M Oct  2 11:15 data/ERR10802863_R2.fastq.gz
 ```
 The file "Concat_fastq_file" was created and the contents of both fastq files was transfered into it. 
+
+7. Write a shell script scripts/printline.sh that accepts two arguments, a file path and a line number, in order to print (not store in a file) the requested line from the specified file. Don’t make the script print anything other than the requested line from the file, and make sure to include the discussed best-practice header lines.
+
+I created the script file with: 
+```bash 
+touch scritps/printline.sh
+```
+I input into the script: 
+#!/bin/bash
+set -euo pipefail
+
+file="$1"
+line_numb="$2"
+
+cat $file | head -n $line_numb | tail -n 1
+
+8. Test your script twice by making it print two different lines from garrigos-data/meta/metadata.tsv. In one of these tests, redirect the script’s output to an appropriately named file in results.
+
+Running the script the first time to print the second line:
+```bash 
+bash scripts/printline.sh ../garrigos-data/meta/metadata.tsv 2
+```
+Prints the second line from the concated file we just created, giving the output:
+```bash 
+ERR10802882     10dpi   cathemerium
+```
+Running the script a second time to print the thrid line: 
+```bash
+bash scripts/printline.sh ../garrigos-data/meta/metadata.tsv 2 > results/thrid_line.txt
+cat results/thrid_line.txt
+```
+output: 
+```bash 
+ERR10802882     10dpi   cathemerium
+```
+9. Run a final test, but now:
+- First, store the file name (just metadata.tsv) in one variable and the line number you chose in another.
+- Then, use these two variables as the arguments that you give to the script.
+- Finally, redirect the script’s output to a file in results whose name includes both the file name and the line number. But instead of simply typing the literal output file name, use the two variables you created again, now to “build” the output file name programmatically. The output file name should not include any spaces.
+
+Changed the script to be: 
+ #!/bin/bash
+set -euo pipefail
+
+file="/fs/ess/PAS2880/users/bateman139/garrigos-data/meta/metadata.tsv"
+line_numb="3"
+
+cat $file | head -n $line_numb | tail -n 1
+
+ran the script with: 
+```bash 
+bash scripts/printline.sh
+```
+And got the same output of: 
+```bash 
+ERR10802875     10dpi   cathemerium
+```
+To store into the proper file: 
+```bash 
+bash scripts/printline.sh >results/"$file$line_numb".txt
+```
+
+
+
+
