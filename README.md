@@ -202,6 +202,45 @@ To store into the proper file:
 ```bash 
 bash scripts/printline.sh >results/"$file$line_numb".txt
 ```
+10. Go to https://seqera.io/containers and find a container image for the program (default, i.e. latest, version). Back in VS Code, test-run the container with the command trim_galore -v.
+
+```bash 
+apptainer exec oras://community.wave.seqera.io/library/trim-galore:0.6.10--bc38c9238980c80e trim_galore -v
+```
+Output: 
+```bash 
+INFO:    Downloading oras image
+465.8MiB / 465.8MiB [==============================================================================================================] 100 % 94.3 MiB/s 0s
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+
+                        Quality-/Adapter-/RRBS-/Speciality-Trimming
+                                [powered by Cutadapt]
+                                  version 0.6.10
+
+                               Last update: 02 02 2023
+                               ``` 
+11. It turns out that your collaborator has been using an older version of Trim-Galore to trim other FASTQ files in the same project, so you decide that it will be best if you use that same version as well. Find a container for Trim-Galore version 0.5.0 and test-run it with the same command as above. Are the versions printed in both cases as expected?
+
+input: 
+```bash 
+apptainer exec oras://community.wave.seqera.io/library/trim-galore:0.5.0--16bd677ee493f6cd trim_galore -v
+```
+output: 
+```bash 
+INFO:    Downloading oras image
+409.7MiB / 409.7MiB [==============================================================================================================] 100 % 83.9 MiB/s 0s
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+
+                        Quality-/Adapter-/RRBS-/Hard-Trimming
+                                (powered by Cutadapt)
+                                  version 0.5.0
+
+                               Last update: 28 06 2018 
+```
+They're both printed as expected with the verisons matching up. 
+
+## Part E: Modules and Pandoc 
+
 
 
 
