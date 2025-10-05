@@ -1,4 +1,5 @@
-## Part A 
+# GA3 Submission 
+## Preface
 I want to start by explaining that I installed a small command-line tool called "cheat" from github. This may sound very dubious, but its simply a pre-compiled cheatsheet so I can easily look up command functions in the terminal. For example, I made a cheat sheet for "*" which I can reference as follows: 
 ```bash 
 cheat *
@@ -27,7 +28,7 @@ mv -v *fastq fastq_files/
 I installed this because I originally wanted to make a reference for commands, instead of having to reference the lecture guides every time. I found this on github and decided to give it a try, especially since I can customize it to include my own notes to reference directly in the terminal. I see it as a more user-friendly and customizable version of the `--help` command. Reguardless of what the command output tells me, I plan to only use the commands that we have already gone over in class, although I do hope to potentially learn more using this tool. If you see that there are any issues with me using this tool, please let me know and I will seize to use it immediately. 
 https://github.com/cheat/cheat?utm_source=chatgpt.com
 
-## The Assignment: 
+## Part A:
 
 3. Inside dir GA3, also create dirs data, scripts and results. This time, we’ll make your dir self-contained, like a typical situation for a research project, by copying some data into it:
 
@@ -70,7 +71,7 @@ Initialized empty Git repository in /fs/ess/PAS2880/users/bateman139/GA3/.git/
  create mode 100644 data/metadata.tsv
 ```
 
-## Part B
+## Part B: Running two scripts
 5. Save the script below as scripts/echo.sh. Look at the below three commands to run the script, and describe what you expect to be the output and why. Then, test the commands and if any output was not as expected, reconcile the differences.
 
 First I made the script file with the command:  
@@ -141,6 +142,7 @@ Output:
 -rw-rw----+ 1 bateman139 PAS2880 22M Oct  2 11:15 data/ERR10802863_R2.fastq.gz
 ```
 The file "CC_fstq" was created and the contents of both fastq files was transfered into it. 
+## Part C: A shell script that prints a specific line
 
 7. Write a shell script scripts/printline.sh that accepts two arguments, a file path and a line number, in order to print (not store in a file) the requested line from the specified file. Don’t make the script print anything other than the requested line from the file, and make sure to include the discussed best-practice header lines.
 
@@ -205,6 +207,9 @@ To store into the proper file:
 ```bash 
 bash scripts/printline.sh >results/"$file$line_numb".txt
 ```
+## Part D: Containers
+The program “Trim-Galore”, which you’ll use in the next few weeks of the course, trims and filters FASTQ files to remove adapters, poor quality bases, and short reads. Here, you’ll find and test-run containers with two different versions of this program.
+
 10. Go to https://seqera.io/containers and find a container image for the program (default, i.e. latest, version). Back in VS Code, test-run the container with the command trim_galore -v.
 
 ```bash 
