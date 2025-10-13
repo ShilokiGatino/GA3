@@ -59,8 +59,7 @@ https://github.com/cheat/cheat?utm_source=chatgpt.com
  git add --all
 git commit -am "Finsihing Part A, going onto part B"
  ```
-     
-   The output was:
+    The output was:
      
 ```
 Initialized empty Git repository in /fs/ess/PAS2880/users/bateman139/GA3/.git/
@@ -70,6 +69,60 @@ Initialized empty Git repository in /fs/ess/PAS2880/users/bateman139/GA3/.git/
  create mode 100644 data/ERR10802863_R2.fastq.gz
  create mode 100644 data/metadata.tsv
 ```
+
+ ### Correction for Part A
+ "You didn’t put anything in the .gitignore file and as such also committed
+the data and results. We have discussed in the class that it is generally
+better not to commit data and results files to the repo." 
+
+a. Removing data and results from repository: 
+
+I had to look this one up because I didn't see it in the lecture notes: 
+
+Input: 
+```bash 
+git rm --cached -r data/
+git rm --cached -r results/
+```
+Output: 
+```bash
+rm 'data/ERR10802863_R1.fastq.gz'
+rm 'data/ERR10802863_R2.fastq.gz'
+rm 'data/metadata.tsv'
+rm 'results/metadata.tsv3.txt'
+rm 'results/thrid_line.txt'
+```
+
+b. Adding results and data to .gitignore: 
+
+Input: 
+``` bash 
+echo "results/" > .gitignore
+echo "data/" >> .gitignore
+cat .gitignore
+```
+output: 
+```bash 
+results/
+data/
+```
+
+c. Committing to Github
+Input
+```bash 
+git commit -m "Stop tracking files added by accident (data/ +results/)
+```
+output: 
+```bash 
+[main f94cdc0] Stop tracking files added by accident (data/ +results/)
+ 5 files changed, 24 deletions(-)
+ delete mode 100644 data/ERR10802863_R1.fastq.gz
+ delete mode 100644 data/ERR10802863_R2.fastq.gz
+ delete mode 100644 data/metadata.tsv
+ delete mode 100644 results/metadata.tsv3.txt
+ delete mode 100644 results/thrid_line.txt
+ ```
+ (I would push at this point if I was done, but I'll push at the end.)
 
 ## Part B: Running two scripts
 5. Save the script below as scripts/echo.sh. Look at the below three commands to run the script, and describe what you expect to be the output and why. Then, test the commands and if any output was not as expected, reconcile the differences.
@@ -110,7 +163,8 @@ Has the outcome:
       Oct09
       Finished
    ``` 
-   Which would've been the proper use of the code, and it was ran successfully. 
+   ### Corrected Answer 
+   This is not the proper use of the code, as four arguments were put in (Oct07 Oct08 Oct09 Oct10), and only the first three were printed. This is because the the script was only made to process three arguments, not four. If I had only input `Oct07 Oct08 Oct09` this would be the proper use of the script. I'm not sure what I was thinking originally, if I saw the four arguments and only thought it was three, or some how didn't see the `Oct10` argument, but I fee like I understand the concept well and just made a weird mistake.  
 
    Running: 
 
@@ -142,6 +196,19 @@ Output:
 -rw-rw----+ 1 bateman139 PAS2880 22M Oct  2 11:15 data/ERR10802863_R2.fastq.gz
 ```
 The file "CC_fstq" was created and the contents of both fastq files was transfered into it. 
+### Correction: 
+I should have put my new concat file into results/ instead of my working dir, and I should have added a `fastq.gz` extension to the end. 
+Input: 
+```bash
+bash scripts/concat.sh data/ERR10802863_R1.fastq.gz data/ERR10802863_R2.fastq.gz results/CC_fastq.gz
+```
+Output:
+```bash
+-rw-rw----+ 1 bateman139 PAS2880 21M Oct  2 11:15 data/ERR10802863_R1.fastq.gz
+-rw-rw----+ 1 bateman139 PAS2880 22M Oct  2 11:15 data/ERR10802863_R2.fastq.gz
+-rw-rw----+ 1 bateman139 PAS2880 42M Oct 13 11:52 results/CC_fastq.gz
+```
+
 ## Part C: A shell script that prints a specific line
 
 7. Write a shell script scripts/printline.sh that accepts two arguments, a file path and a line number, in order to print (not store in a file) the requested line from the specified file. Don’t make the script print anything other than the requested line from the file, and make sure to include the discussed best-practice header lines.
