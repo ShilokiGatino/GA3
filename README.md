@@ -228,7 +228,7 @@ line_numb="$2"
 cat $file | head -n $line_numb | tail -n 1
 ```
 
-8. Test your script twice by making it print two different lines from garrigos-data/meta/metadata.tsv. In one of these tests, redirect the script’s output to an appropriately named file in results.
+8. Test your script twice by making it print two **different lines** from garrigos-data/meta/metadata.tsv. In one of these tests, redirect the script’s output to an appropriately named file in results.
 
 Running the script the first time to print the second line:
 ```bash 
@@ -238,6 +238,7 @@ Prints the second line from the concated file we just created, giving the output
 ```bash 
 ERR10802882     10dpi   cathemerium
 ```
+
 Running the script a second time to print the thrid line: 
 ```bash
 bash scripts/printline.sh ../garrigos-data/meta/metadata.tsv 2 > results/thrid_line.txt
@@ -247,6 +248,20 @@ output:
 ```bash 
 ERR10802882     10dpi   cathemerium
 ```
+### Correction: 
+I accidentally put `2` instead of `3` and mispelled the file name.
+
+Running the script a second time to print the third line: 
+```bash
+bash scripts/printline.sh ../garrigos-data/meta/metadata.tsv 3 > results/third_line.txt
+cat results/third_line.txt
+```
+output: 
+```bash 
+ERR10802875     10dpi   cathemerium
+```
+
+
 9. Run a final test, but now:
 - First, store the file name (just metadata.tsv) in one variable and the line number you chose in another.
 - Then, use these two variables as the arguments that you give to the script.
@@ -274,7 +289,28 @@ To store into the proper file:
 ```bash 
 bash scripts/printline.sh >results/"$file$line_numb".txt
 ```
-## Part D: Containers
+### Correction: 
+I was very confused here. To begin, I shouldn't have changed the script. I should have kept it the same and input the variables into the teminal. This is because if I changed the script for this one task, I can't run this changed script for any other task, which defeats the point of a script. I also did not need to seperate the commands so much, but I think I did because of the confusion with the bullet points- I thought each bullet point indicated a different command to input into the terminal. I must have forgotten that Addtionally, I had metadata.tsv saved in GA3 in data/, so I used the path for metadata.tsv under the garrigos-data file, and used the absolute path (even though i could have used a relative path of ../garrigos-data/meta/metadata.tsv) to the file. 
+
+a. Reverting the script to be:
+```bash 
+file="$1"
+line_numb="$2"
+
+cat $file | head -n $line_numb | tail -n 1
+```
+b. Adding variables to the terminal: 
+```bash 
+file_name=metadata.tsv
+line_number=2
+```
+c. Inputting the command to run the script: 
+```bash
+bash scripts/printline.sh data/"$file_name" "$line_number" > results/"$file_name"_"$line_number"
+```
+What is this command doing? We created two new variables, which we assigned the file name and line number to that we want. When we are inputting the command, instead of doing `bash scripts/printline.sh <file location> <Desired line number> > <desired locaiton>` like for the questions above, we are using the variables instead. However, instead of just doing `bash scripts/printline.sh "$file_name" "$line_number" > "$file_name"_"$line_number"` I had to include the `data/` and `results/` path to indicate where the file could be found and under which directory the output should go. I had trouble fully understanding this at first, but now I understand that the command I put in is just like the commands I was using before (if I was taking from data/). My command without the variables would just translate to `bash scripts/printline.sh data/metadata.tsv 2 > results/metadata.tsv_2. 
+
+
 The program “Trim-Galore”, which you’ll use in the next few weeks of the course, trims and filters FASTQ files to remove adapters, poor quality bases, and short reads. Here, you’ll find and test-run containers with two different versions of this program.
 
 10. Go to https://seqera.io/containers and find a container image for the program (default, i.e. latest, version). Back in VS Code, test-run the container with the command trim_galore -v.

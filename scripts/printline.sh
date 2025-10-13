@@ -1,9 +1,8 @@
  #!/bin/bash
 set -euo pipefail
 
-file="/fs/ess/PAS2880/users/bateman139/garrigos-data/meta/metadata.tsv"
-line_numb="3"
-
+file="$1"
+line_numb="$2"
 
 cat $file | head -n $line_numb | tail -n 1
 
